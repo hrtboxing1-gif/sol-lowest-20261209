@@ -7,7 +7,9 @@ import os
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "entry.txt"), encoding="utf-8") as f:
-        text = f.read()
+        text = f.read().strip() + "\n"
+    # Gate: the entry must be 1-180 chars of non-blank UTF-8 text.
+    assert 1 <= len(text.strip()) <= 180, "entry.txt must be 1-180 chars"
     out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
